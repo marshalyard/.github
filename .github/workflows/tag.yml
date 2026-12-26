@@ -1,0 +1,44 @@
+name: Tag the merge
+
+# The shared half of every repository's release (ADR 8). A repository calls it from its own
+# release workflow on a push to main, as a first job, and builds what it releases in the next:
+#
+#   jobs:
+#     tag:
+#       permissions: { contents: write }
+#       uses: marshalyard/.github/.github/workflows/tag.yml@main
+#     build:
+#       needs: tag   # needs.tag.outputs.version is the version to build
+#
+# Tagging and building are one run because a tag pushed with a workflow's own token does not start
+# another workflow.
+on:
+  workflow_call:
+    outputs:
+      tag:
+        description: The tag, such as v0.2.1.
+        value: ${{ jobs.tag.outputs.tag }}
+      version:
+        description: The version, such as 0.2.1.
+        value: ${{ jobs.tag.outputs.version }}
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    name: Tag
+    runs-on: ubuntu-latest
+    # One at a time, so that two merges close together get versions in the order they merged.
+    concurrency:
+      group: tag-${{ github.repository }}
+      cancel-in-progress: false
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      version: ${{ steps.tag.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: tag
+        uses: marshalyard/toolkit/tag@main
