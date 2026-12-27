@@ -78,7 +78,7 @@ CW=276; G=21.33; X=[56+i*(CW+G) for i in range(4)]
 X=[round(x) for x in X]
 card(X[0],168,CW,"stationmaster","identity, permissions","like IAM",ROSE)
 card(X[1],168,CW,"signalbox","control plane","like CloudFormation",ROSE)
-card(X[2],168,CW,"yardmaster","control panel","like a web console",ROSE)
+card(X[2],168,CW,"yardmaster","control panel","like the AWS console",ROSE)
 card(X[3],168,CW,"yard","command line","like the aws CLI",ROSE)
 # tracks
 text(56,336,"THE TRACKS: requests and events come in, functions run",15,DIM,600)
@@ -98,7 +98,7 @@ card(X[1],708,CW,"depot","object storage","like S3",VIOLET)
 card(X[2],708,CW,"lockers","key-value tables","like DynamoDB",VIOLET)
 card(X[3],708,CW,"ledger","SQL databases","like RDS",VIOLET)
 text(56,868,"Also planned:",16,DIM,600)
-text(168,868,"timetable, events on a schedule  ·  coupler, database changes as events  ·  trainset, one-command setup",16,PALE)
+text(168,868,"logbook, searchable logs  ·  timetable, events on a schedule  ·  coupler, database changes as events  ·  trainset, one-command setup",16,PALE)
 text(56,896,"Underneath it all:",16,DIM,600)
 text(202,896,"telegraph, the Rust library that every component shares",16,PALE)
 add('</svg>')
