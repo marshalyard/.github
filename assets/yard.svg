@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 930" width="1280" height="930" role="img" aria-labelledby="t d" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">marshalyard: a cloud drawn as a rail yard</title>
+<desc id="d">Requests come in through gatehouse, the API gateway, and events through pointsman, the event router. Both lead to roundhouse, which runs functions. Functions reach the storage sidings: siding for queues, depot for objects, lockers for key-value tables and ledger for SQL. Above the tracks, stationmaster decides who may do what, signalbox is the control plane, and yardmaster and the yard command line are how people use it. pointsman and roundhouse are released, stationmaster is in progress, and the others are planned.</desc>
+<rect width="1280" height="930" rx="28" fill="#172033"/>
+<text x="56" y="72" font-size="38" fill="#e8edf5" font-weight="800" text-anchor="start">marshalyard</text>
+<text x="56" y="102" font-size="19" fill="#9aa7bd" font-weight="400" text-anchor="start">a cloud, drawn as a rail yard</text>
+<rect x="920" y="62" width="34" height="20" rx="5" fill="#202b42" stroke="#e8edf5" stroke-width="3"/>
+<text x="966" y="78" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">released</text>
+<rect x="1064" y="62" width="34" height="20" rx="5" fill="none" stroke="#9aa7bd" stroke-width="1.8" stroke-dasharray="5 5"/>
+<text x="1110" y="78" font-size="16" fill="#9aa7bd" font-weight="400" text-anchor="start">planned</text>
+<text x="56" y="145" font-size="15" fill="#9aa7bd" font-weight="600" text-anchor="start">THE OFFICES: who may do what, and what should be running</text>
+<rect x="56" y="168" width="276" height="112" rx="16" fill="#172033"/>
+<rect x="56" y="168" width="276" height="112" rx="16" fill="#172033" stroke="#ff7d8a" stroke-width="1.8" stroke-dasharray="7 7"/>
+<g transform="translate(74 188)" fill="none" stroke="#ff7d8a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26c0-12 7-17 16-17s16 5 16 17z"/><path d="M4 32h40l-5 7H9z"/><circle cx="24" cy="19" r="3"/></g>
+<text x="138" y="210" font-size="22" fill="#e8edf5" font-weight="700" text-anchor="start">stationmaster</text>
+<text x="138" y="234" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">identity, permissions</text>
+<text x="138" y="257" font-size="14" fill="#9aa7bd" font-weight="400" text-anchor="start">like IAM</text>
+<rect x="223" y="157" width="95" height="22" rx="11" fill="#ff7d8a"/>
+<text x="270.5" y="172.5" font-size="13" fill="#172033" font-weight="700" text-anchor="middle">in progress</text>
+<rect x="353" y="168" width="276" height="112" rx="16" fill="#172033"/>
+<rect x="353" y="168" width="276" height="112" rx="16" fill="#172033" stroke="#ff7d8a" stroke-width="1.8" stroke-dasharray="7 7"/>
+<g transform="translate(371 188)" fill="none" stroke="#ff7d8a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L24 5l20 11z"/><path d="M9 16v14h30V16M13 30v13h22V30"/><path d="M18 30l-3-9M25 30v-9M32 30l3-9"/></g>
+<text x="435" y="210" font-size="22" fill="#e8edf5" font-weight="700" text-anchor="start">signalbox</text>
+<text x="435" y="234" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">control plane</text>
+<text x="435" y="257" font-size="14" fill="#9aa7bd" font-weight="400" text-anchor="start">like CloudFormation</text>
+<rect x="651" y="168" width="276" height="112" rx="16" fill="#172033"/>
+<rect x="651" y="168" width="276" height="112" rx="16" fill="#172033" stroke="#ff7d8a" stroke-width="1.8" stroke-dasharray="7 7"/>
+<g transform="translate(669 188)" fill="none" stroke="#ff7d8a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="38" height="25" rx="4"/><path d="M24 33v8M15 41h18M12 26l7-8 6 5 9-9"/></g>
+<text x="733" y="210" font-size="22" fill="#e8edf5" font-weight="700" text-anchor="start">yardmaster</text>
+<text x="733" y="234" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">control panel</text>
+<text x="733" y="257" font-size="14" fill="#9aa7bd" font-weight="400" text-anchor="start">like a web console</text>
+<rect x="948" y="168" width="276" height="112" rx="16" fill="#172033"/>
+<rect x="948" y="168" width="276" height="112" rx="16" fill="#172033" stroke="#ff7d8a" stroke-width="1.8" stroke-dasharray="7 7"/>
+<g transform="translate(966 188)" fill="none" stroke="#ff7d8a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="38" height="32" rx="4"/><path d="M13 18l7 6-7 6M25 31h10"/></g>
+<text x="1030" y="210" font-size="22" fill="#e8edf5" font-weight="700" text-anchor="start">yard</text>
+<text x="1030" y="234" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">command line</text>
+<text x="1030" y="257" font-size="14" fill="#9aa7bd" font-weight="400" text-anchor="start">like the aws CLI</text>
+<text x="56" y="336" font-size="15" fill="#9aa7bd" font-weight="600" text-anchor="start">THE TRACKS: requests and events come in, functions run</text>
+<path d="M0 440H470C530 440 530 510 590 510H700" fill="none" stroke="#34425f" stroke-width="22" stroke-dasharray="5 13"/>
+<path d="M0 440H470C530 440 530 510 590 510H700" fill="none" stroke="#9aa7bd" stroke-width="12"/>
+<path d="M0 440H470C530 440 530 510 590 510H700" fill="none" stroke="#172033" stroke-width="7"/>
+<path d="M0 580H470C530 580 530 510 590 510H1204" fill="none" stroke="#34425f" stroke-width="22" stroke-dasharray="5 13"/>
+<path d="M0 580H470C530 580 530 510 590 510H1204" fill="none" stroke="#9aa7bd" stroke-width="12"/>
+<path d="M0 580H470C530 580 530 510 590 510H1204" fill="none" stroke="#172033" stroke-width="7"/>
+<path d="M1206 490v40M1206 510h14" stroke="#ff7d8a" stroke-width="7" stroke-linecap="round"/>
+<g><rect x="6" y="404" width="78" height="25" rx="5" fill="#5aa9ff"/><circle cx="24" cy="432" r="6" fill="#e8edf5"/><circle cx="66" cy="432" r="6" fill="#e8edf5"/>
+<text x="45" y="422" font-size="14" fill="#172033" font-weight="700" text-anchor="middle">HTTP</text>
+</g>
+<g><rect x="6" y="544" width="78" height="25" rx="5" fill="#ffb020"/><circle cx="24" cy="572" r="6" fill="#e8edf5"/><circle cx="66" cy="572" r="6" fill="#e8edf5"/>
+<text x="45" y="562" font-size="14" fill="#172033" font-weight="700" text-anchor="middle">event</text>
+</g>
+<rect x="130" y="378" width="286" height="112" rx="16" fill="#172033"/>
+<rect x="130" y="378" width="286" height="112" rx="16" fill="#172033" stroke="#5aa9ff" stroke-width="1.8" stroke-dasharray="7 7"/>
+<g transform="translate(148 398)" fill="none" stroke="#5aa9ff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 42V15M41 42V15M3 42h42M7 15C12 4 36 4 41 15"/><path d="M15 42V24M24 42V20M33 42V24M7 28h34"/></g>
+<text x="212" y="420" font-size="22" fill="#e8edf5" font-weight="700" text-anchor="start">gatehouse</text>
+<text x="212" y="444" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">API gateway</text>
+<text x="212" y="467" font-size="14" fill="#9aa7bd" font-weight="400" text-anchor="start">like API Gateway</text>
+<rect x="130" y="524" width="286" height="112" rx="16" fill="#172033"/>
+<rect x="130" y="524" width="286" height="112" rx="16" fill="#202b42" stroke="#ffb020" stroke-width="3"/>
+<g transform="translate(148 544)" fill="none" stroke="#ffb020" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 34h40M10 34c14 0 14-20 30-20"/><path d="M34 7l7 7-7 7M38 28l6 6-6 6"/></g>
+<text x="212" y="566" font-size="22" fill="#e8edf5" font-weight="700" text-anchor="start">pointsman</text>
+<text x="212" y="590" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">event router</text>
+<text x="212" y="613" font-size="14" fill="#9aa7bd" font-weight="400" text-anchor="start">like EventBridge</text>
+<rect x="328" y="513" width="74" height="22" rx="11" fill="#ffb020"/>
+<text x="365.0" y="528.5" font-size="13" fill="#172033" font-weight="700" text-anchor="middle">released</text>
+<g><rect x="585" y="474" width="78" height="25" rx="5" fill="#3ecf8e"/><circle cx="603" cy="502" r="6" fill="#e8edf5"/><circle cx="645" cy="502" r="6" fill="#e8edf5"/>
+<text x="624" y="492" font-size="14" fill="#172033" font-weight="700" text-anchor="middle">call</text>
+</g>
+<g><rect x="1070" y="474" width="78" height="25" rx="5" fill="#3ecf8e"/><circle cx="1088" cy="502" r="6" fill="#e8edf5"/><circle cx="1130" cy="502" r="6" fill="#e8edf5"/>
+<text x="1109" y="492" font-size="14" fill="#172033" font-weight="700" text-anchor="middle">reply</text>
+</g>
+<rect x="690" y="454" width="306" height="112" rx="16" fill="#172033"/>
+<rect x="690" y="454" width="306" height="112" rx="16" fill="#202b42" stroke="#3ecf8e" stroke-width="3"/>
+<g transform="translate(708 474)" fill="none" stroke="#3ecf8e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 40a19 19 0 0 1 38 0z"/><path d="M24 40V21M24 40L11 26M24 40l13-14"/><path d="M19 13l5-7 5 7"/></g>
+<text x="772" y="496" font-size="22" fill="#e8edf5" font-weight="700" text-anchor="start">roundhouse</text>
+<text x="772" y="520" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">runs functions</text>
+<text x="772" y="543" font-size="14" fill="#9aa7bd" font-weight="400" text-anchor="start">like Lambda</text>
+<rect x="908" y="443" width="74" height="22" rx="11" fill="#3ecf8e"/>
+<text x="945.0" y="458.5" font-size="13" fill="#172033" font-weight="700" text-anchor="middle">released</text>
+<text x="56" y="692" font-size="15" fill="#9aa7bd" font-weight="600" text-anchor="start">THE SIDINGS AND SHEDS: where things wait and are kept</text>
+<rect x="56" y="708" width="276" height="112" rx="16" fill="#172033"/>
+<rect x="56" y="708" width="276" height="112" rx="16" fill="#172033" stroke="#b79bff" stroke-width="1.8" stroke-dasharray="7 7"/>
+<g transform="translate(74 728)" fill="none" stroke="#b79bff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="18" width="12" height="13" rx="2"/><rect x="18" y="18" width="12" height="13" rx="2"/><rect x="33" y="18" width="12" height="13" rx="2"/><path d="M2 38h44"/></g>
+<text x="138" y="750" font-size="22" fill="#e8edf5" font-weight="700" text-anchor="start">siding</text>
+<text x="138" y="774" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">queue</text>
+<text x="138" y="797" font-size="14" fill="#9aa7bd" font-weight="400" text-anchor="start">like SQS</text>
+<rect x="353" y="708" width="276" height="112" rx="16" fill="#172033"/>
+<rect x="353" y="708" width="276" height="112" rx="16" fill="#172033" stroke="#b79bff" stroke-width="1.8" stroke-dasharray="7 7"/>
+<g transform="translate(371 728)" fill="none" stroke="#b79bff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="25" width="17" height="16" rx="2"/><rect x="25" y="25" width="17" height="16" rx="2"/><rect x="15" y="7" width="17" height="16" rx="2"/></g>
+<text x="435" y="750" font-size="22" fill="#e8edf5" font-weight="700" text-anchor="start">depot</text>
+<text x="435" y="774" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">object storage</text>
+<text x="435" y="797" font-size="14" fill="#9aa7bd" font-weight="400" text-anchor="start">like S3</text>
+<rect x="651" y="708" width="276" height="112" rx="16" fill="#172033"/>
+<rect x="651" y="708" width="276" height="112" rx="16" fill="#172033" stroke="#b79bff" stroke-width="1.8" stroke-dasharray="7 7"/>
+<g transform="translate(669 728)" fill="none" stroke="#b79bff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="36" height="36" rx="3"/><path d="M18 6v36M30 6v36M13 22v5M25 22v5M37 22v5"/></g>
+<text x="733" y="750" font-size="22" fill="#e8edf5" font-weight="700" text-anchor="start">lockers</text>
+<text x="733" y="774" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">key-value tables</text>
+<text x="733" y="797" font-size="14" fill="#9aa7bd" font-weight="400" text-anchor="start">like DynamoDB</text>
+<rect x="948" y="708" width="276" height="112" rx="16" fill="#172033"/>
+<rect x="948" y="708" width="276" height="112" rx="16" fill="#172033" stroke="#b79bff" stroke-width="1.8" stroke-dasharray="7 7"/>
+<g transform="translate(966 728)" fill="none" stroke="#b79bff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h28v36H14a5 5 0 0 1-4-5z"/><path d="M17 15h14M17 23h14M17 31h9"/></g>
+<text x="1030" y="750" font-size="22" fill="#e8edf5" font-weight="700" text-anchor="start">ledger</text>
+<text x="1030" y="774" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">SQL databases</text>
+<text x="1030" y="797" font-size="14" fill="#9aa7bd" font-weight="400" text-anchor="start">like RDS</text>
+<text x="56" y="868" font-size="16" fill="#9aa7bd" font-weight="600" text-anchor="start">Also planned:</text>
+<text x="168" y="868" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">timetable, events on a schedule  ·  coupler, database changes as events  ·  trainset, one-command setup</text>
+<text x="56" y="896" font-size="16" fill="#9aa7bd" font-weight="600" text-anchor="start">Underneath it all:</text>
+<text x="202" y="896" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">telegraph, the Rust library that every component shares</text>
+</svg>
