@@ -4,8 +4,8 @@ When a component moves on, change its state here and run it again.
 """
 import pathlib
 
-RELEASED = {"pointsman", "roundhouse"}
-IN_PROGRESS = {"stationmaster"}  # every other one is planned
+RELEASED = {"pointsman", "roundhouse", "stationmaster"}
+IN_PROGRESS = set()  # every other one is planned
 
 INK="#172033"; PALE="#e8edf5"; DIM="#9aa7bd"; PANEL="#202b42"; LINE="#34425f"
 AMBER="#ffb020"; GREEN="#3ecf8e"; BLUE="#5aa9ff"; ROSE="#ff7d8a"; VIOLET="#b79bff"
@@ -16,7 +16,7 @@ def text(x,y,s,size,fill=PALE,weight=400,anchor="start"):
 W,H=1280,930
 add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d" font-family="ui-sans-serif, -apple-system, \'Segoe UI\', Helvetica, Arial, sans-serif">')
 add('<title id="t">marshalyard: a cloud drawn as a rail yard</title>')
-add('<desc id="d">Requests come in through gatehouse, the API gateway, and events through pointsman, the event router. Both lead to roundhouse, which runs functions. Functions reach the storage sidings: siding for queues, depot for objects, lockers for key-value tables and ledger for SQL. Above the tracks, stationmaster decides who may do what, signalbox is the control plane, and yardmaster and the yard command line are how people use it. pointsman and roundhouse are released, stationmaster is in progress, and the others are planned.</desc>')
+add('<desc id="d">Requests come in through gatehouse, the API gateway, and events through pointsman, the event router. Both lead to roundhouse, which runs functions. goodshed, the registry, holds the code that roundhouse runs. Functions reach the storage sidings: siding for queues, depot for objects, lockers for key-value tables and ledger for SQL. Above the tracks, stationmaster decides who may do what, signalbox is the control plane, and yardmaster and the yard command line are how people use it. pointsman, roundhouse and stationmaster are released, and the others are planned.</desc>')
 add(f'<rect width="{W}" height="{H}" rx="28" fill="{INK}"/>')
 def icon(k,x,y,c):
     """48 x 48, drawn from its top left corner."""
@@ -36,6 +36,8 @@ def icon(k,x,y,c):
     "pointsman":'<path d="M4 34h40M10 34c14 0 14-20 30-20"/><path d="M34 7l7 7-7 7M38 28l6 6-6 6"/>',
     # a turntable with stalls
     "roundhouse":'<path d="M5 40a19 19 0 0 1 38 0z"/><path d="M24 40V21M24 40L11 26M24 40l13-14"/><path d="M19 13l5-7 5 7"/>',
+    # a shed with a wagon door
+    "goodshed":'<path d="M4 19L24 6l20 13"/><path d="M8 18v24h32V18"/><path d="M16 42V26h16v16M16 34h16"/>',
     # waiting wagons
     "siding":'<rect x="3" y="18" width="12" height="13" rx="2"/><rect x="18" y="18" width="12" height="13" rx="2"/><rect x="33" y="18" width="12" height="13" rx="2"/><path d="M2 38h44"/>',
     # stacked crates
@@ -91,6 +93,9 @@ card(130,524,CW+10,"pointsman","event router","like EventBridge",AMBER)
 wagon(585,504,GREEN,"call")
 wagon(1070,504,GREEN,"reply")
 card(690,454,CW+30,"roundhouse","runs functions","like Lambda",GREEN)
+# the registry, which code is loaded from
+add(f'<path d="M1030 434V474H1004M1011 467l-7 7 7 7" fill="none" stroke="{GREEN}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
+card(X[3],322,CW,"goodshed","code of functions","like ECR",GREEN)
 # storage
 text(56,692,"THE SIDINGS AND SHEDS: where things wait and are kept",15,DIM,600)
 card(X[0],708,CW,"siding","queue","like SQS",VIOLET)
