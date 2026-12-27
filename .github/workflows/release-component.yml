@@ -1,0 +1,156 @@
+name: Release a component
+
+# For a component: tags the merge (ADR 8), publishes its container image for x86_64 and aarch64 to
+# the GitHub container registry, and a GitHub release with a binary for each, then tests the
+# published image. The component's repository needs:
+#
+# - a `Dockerfile` that takes `VERSION` as a build argument and installs `/usr/local/bin/<name>`;
+# - `tests/image.sh <image>`, which tests a built image, and `<name> --version`.
+#
+# Call it from a workflow that runs on a push to `main`:
+#
+#   jobs:
+#     release:
+#       permissions: { contents: write, packages: write, pull-requests: read }
+#       uses: marshalyard/.github/.github/workflows/release-component.yml@main
+#
+# The component is named after its repository.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  NAME: ${{ github.event.repository.name }}
+  IMAGE: ghcr.io/${{ github.repository }}
+
+jobs:
+  tag:
+    name: Tag
+    permissions:
+      contents: write
+    uses: ./.github/workflows/tag.yml
+
+  build:
+    name: Build (${{ matrix.arch }})
+    needs: tag
+    strategy:
+      matrix:
+        include:
+          - { arch: x86_64, runner: ubuntu-latest }
+          # Built on ARM itself, as for a Raspberry Pi.
+          - { arch: aarch64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      # Pushed by digest: the tags are put on both architectures together, in the release job.
+      - id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          build-args: VERSION=${{ needs.tag.outputs.version }}
+          provenance: false
+          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
+      # The binary is the one in the image, so what is released is what was built and pushed.
+      - name: Take the binary out of the image
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+          VERSION: ${{ needs.tag.outputs.version }}
+          ARCH: ${{ matrix.arch }}
+        run: |
+          name=$NAME-$VERSION-$ARCH-linux
+          docker pull "$IMAGE@$DIGEST"
+          container=$(docker create "$IMAGE@$DIGEST")
+          mkdir -p "$name" digests dist
+          docker cp "$container:/usr/local/bin/$NAME" "$name/$NAME"
+          cp LICENSE-MIT LICENSE-APACHE README.md "$name/"
+          tar -czf "dist/$name.tar.gz" "$name"
+          touch "digests/${DIGEST#sha256:}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digest-${{ matrix.arch }}
+          path: digests/*
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binary-${{ matrix.arch }}
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    name: Publish
+    needs: [tag, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+      pull-requests: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: digest-*
+          path: digests
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: binary-*
+          path: dist
+          merge-multiple: true
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Tag the image for both architectures
+        env:
+          VERSION: ${{ needs.tag.outputs.version }}
+        run: |
+          refs=()
+          for digest in digests/*; do
+            refs+=("$IMAGE@sha256:$(basename "$digest")")
+          done
+          docker buildx imagetools create \
+            -t "$IMAGE:$VERSION" -t "$IMAGE:${VERSION%.*}" -t "$IMAGE:latest" "${refs[@]}"
+          docker buildx imagetools inspect "$IMAGE:$VERSION"
+      # The notes are the merged pull request: its title, a link, and its description, which links
+      # to the record in docs and holds any BREAKING CHANGE text.
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.tag.outputs.tag }}
+          VERSION: ${{ needs.tag.outputs.version }}
+        run: |
+          (cd dist && sha256sum ./*.tar.gz >SHA256SUMS)
+          pr=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].number // empty')
+          {
+            echo "Image: \`docker pull $IMAGE:$VERSION\` (x86_64 and aarch64)."
+            echo
+            if [ -n "$pr" ]; then
+              gh pr view "$pr" --repo "$GITHUB_REPOSITORY" --json title,url,body \
+                --jq '"[" + .title + "](" + .url + ")\n\n" + .body'
+            fi
+          } >notes.md
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "$TAG" --notes-file notes.md
+
+  # The published image, pulled the way a user would, on both architectures. A failure here leaves
+  # the release in place; it says the image should not be trusted.
+  smoke:
+    name: Smoke test
+    needs: [tag, release]
+    permissions:
+      contents: read
+    uses: ./.github/workflows/smoke-component.yml
+    with:
+      version: ${{ needs.tag.outputs.version }}
