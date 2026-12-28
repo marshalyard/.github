@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 930" width="1280" height="930" role="img" aria-labelledby="t d" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
 <title id="t">marshalyard: a cloud drawn as a rail yard</title>
-<desc id="d">Requests come in through gatehouse, the API gateway, and events through pointsman, the event router. Both lead to roundhouse, which runs functions. goodshed, the registry, holds the code that roundhouse runs. Functions reach the storage sidings: siding for queues, depot for objects, lockers for key-value tables and ledger for SQL. Above the tracks, stationmaster decides who may do what, signalbox is the control plane, and yardmaster and the yard command line are how people use it. pointsman, roundhouse and stationmaster are released, and the others are planned.</desc>
+<desc id="d">Requests come in through gatehouse, the API gateway, and events through pointsman, the event router. Both lead to roundhouse, which runs functions. goodshed, the registry, holds the code that roundhouse runs. Functions reach the storage sidings: siding for queues, depot for objects, lockers for key-value tables and ledger for SQL. Above the tracks, stationmaster decides who may do what, signalbox is the control plane, and yardmaster and the yard command line are how people use it. goodshed, pointsman, roundhouse and stationmaster are released, and the others are planned. trainset sets it all up with one command.</desc>
 <rect width="1280" height="930" rx="28" fill="#172033"/>
 <text x="56" y="72" font-size="38" fill="#e8edf5" font-weight="800" text-anchor="start">marshalyard</text>
 <text x="56" y="102" font-size="19" fill="#9aa7bd" font-weight="400" text-anchor="start">a cloud, drawn as a rail yard</text>
@@ -79,11 +79,13 @@
 <text x="945.0" y="458.5" font-size="13" fill="#172033" font-weight="700" text-anchor="middle">released</text>
 <path d="M1030 434V474H1004M1011 467l-7 7 7 7" fill="none" stroke="#3ecf8e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="948" y="322" width="276" height="112" rx="16" fill="#172033"/>
-<rect x="948" y="322" width="276" height="112" rx="16" fill="#172033" stroke="#3ecf8e" stroke-width="1.8" stroke-dasharray="7 7"/>
+<rect x="948" y="322" width="276" height="112" rx="16" fill="#202b42" stroke="#3ecf8e" stroke-width="3"/>
 <g transform="translate(966 342)" fill="none" stroke="#3ecf8e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19L24 6l20 13"/><path d="M8 18v24h32V18"/><path d="M16 42V26h16v16M16 34h16"/></g>
 <text x="1030" y="364" font-size="22" fill="#e8edf5" font-weight="700" text-anchor="start">goodshed</text>
 <text x="1030" y="388" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">code of functions</text>
 <text x="1030" y="411" font-size="14" fill="#9aa7bd" font-weight="400" text-anchor="start">like ECR</text>
+<rect x="1136" y="311" width="74" height="22" rx="11" fill="#3ecf8e"/>
+<text x="1173.0" y="326.5" font-size="13" fill="#172033" font-weight="700" text-anchor="middle">released</text>
 <text x="56" y="692" font-size="15" fill="#9aa7bd" font-weight="600" text-anchor="start">THE SIDINGS AND SHEDS: where things wait and are kept</text>
 <rect x="56" y="708" width="276" height="112" rx="16" fill="#172033"/>
 <rect x="56" y="708" width="276" height="112" rx="16" fill="#172033" stroke="#b79bff" stroke-width="1.8" stroke-dasharray="7 7"/>
@@ -110,7 +112,7 @@
 <text x="1030" y="774" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">SQL databases</text>
 <text x="1030" y="797" font-size="14" fill="#9aa7bd" font-weight="400" text-anchor="start">like RDS</text>
 <text x="56" y="868" font-size="16" fill="#9aa7bd" font-weight="600" text-anchor="start">Also planned:</text>
-<text x="168" y="868" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">logbook, searchable logs  ·  timetable, events on a schedule  ·  coupler, database changes as events  ·  trainset, one-command setup</text>
+<text x="168" y="868" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">logbook, searchable logs  ·  timetable, events on a schedule  ·  coupler, database changes as events</text>
 <text x="56" y="896" font-size="16" fill="#9aa7bd" font-weight="600" text-anchor="start">Underneath it all:</text>
-<text x="202" y="896" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">telegraph, the Rust library that every component shares</text>
+<text x="202" y="896" font-size="16" fill="#e8edf5" font-weight="400" text-anchor="start">telegraph, the Rust library that every component shares  ·  trainset, which installs it all with one command</text>
 </svg>
