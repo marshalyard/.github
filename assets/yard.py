@@ -4,7 +4,7 @@ When a component moves on, change its state here and run it again.
 """
 import pathlib
 
-RELEASED = {"goodshed", "pointsman", "roundhouse", "stationmaster"}
+RELEASED = {"goodshed", "logbook", "pointsman", "roundhouse", "signalbox", "stationmaster"}
 IN_PROGRESS = set()  # every other one is planned
 
 INK="#172033"; PALE="#e8edf5"; DIM="#9aa7bd"; PANEL="#202b42"; LINE="#34425f"
@@ -16,7 +16,7 @@ def text(x,y,s,size,fill=PALE,weight=400,anchor="start"):
 W,H=1280,930
 add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d" font-family="ui-sans-serif, -apple-system, \'Segoe UI\', Helvetica, Arial, sans-serif">')
 add('<title id="t">marshalyard: a cloud drawn as a rail yard</title>')
-add('<desc id="d">Requests come in through gatehouse, the API gateway, and events through pointsman, the event router. Both lead to roundhouse, which runs functions. goodshed, the registry, holds the code that roundhouse runs. Functions reach the storage sidings: siding for queues, depot for objects, lockers for key-value tables and ledger for SQL. Above the tracks, stationmaster decides who may do what, signalbox is the control plane, and yardmaster and the yard command line are how people use it. goodshed, pointsman, roundhouse and stationmaster are released, and the others are planned. trainset sets it all up with one command.</desc>')
+add('<desc id="d">Requests come in through gatehouse, the API gateway, and events through pointsman, the event router. Both lead to roundhouse, which runs functions. goodshed, the registry, holds the code that roundhouse runs. Functions reach the storage sidings: siding for queues, depot for objects, lockers for key-value tables and ledger for SQL. Above the tracks, stationmaster decides who may do what, signalbox is the control plane, and yardmaster and the yard command line are how people use it. logbook keeps the logs. goodshed, logbook, pointsman, roundhouse, signalbox and stationmaster are released, and the others are planned. trainset sets it all up with one command.</desc>')
 add(f'<rect width="{W}" height="{H}" rx="28" fill="{INK}"/>')
 def icon(k,x,y,c):
     """48 x 48, drawn from its top left corner."""
@@ -38,6 +38,8 @@ def icon(k,x,y,c):
     "roundhouse":'<path d="M5 40a19 19 0 0 1 38 0z"/><path d="M24 40V21M24 40L11 26M24 40l13-14"/><path d="M19 13l5-7 5 7"/>',
     # a shed with a wagon door
     "goodshed":'<path d="M4 19L24 6l20 13"/><path d="M8 18v24h32V18"/><path d="M16 42V26h16v16M16 34h16"/>',
+    # an open book of entries
+    "logbook":'<path d="M24 12C18 7 11 7 5 9v30c6-2 13-2 19 3 6-5 13-5 19-3V9c-6-2-13-2-19 3zM24 12v30"/><path d="M11 18h7M11 25h7M30 18h7M30 25h7"/>',
     # waiting wagons
     "siding":'<rect x="3" y="18" width="12" height="13" rx="2"/><rect x="18" y="18" width="12" height="13" rx="2"/><rect x="33" y="18" width="12" height="13" rx="2"/><path d="M2 38h44"/>',
     # stacked crates
@@ -96,6 +98,8 @@ card(690,454,CW+30,"roundhouse","runs functions","like Lambda",GREEN)
 # the registry, which code is loaded from
 add(f'<path d="M1030 434V474H1004M1011 467l-7 7 7 7" fill="none" stroke="{GREEN}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
 card(X[3],322,CW,"goodshed","code of functions","like ECR",GREEN)
+# the logs, which the components and functions write
+card(X[2],322,CW,"logbook","searchable logs","like CloudWatch",GREEN)
 # storage
 text(56,692,"THE SIDINGS AND SHEDS: where things wait and are kept",15,DIM,600)
 card(X[0],708,CW,"siding","queue","like SQS",VIOLET)
@@ -103,7 +107,7 @@ card(X[1],708,CW,"depot","object storage","like S3",VIOLET)
 card(X[2],708,CW,"lockers","key-value tables","like DynamoDB",VIOLET)
 card(X[3],708,CW,"ledger","SQL databases","like RDS",VIOLET)
 text(56,868,"Also planned:",16,DIM,600)
-text(168,868,"logbook, searchable logs  ·  timetable, events on a schedule  ·  coupler, database changes as events",16,PALE)
+text(168,868,"timetable, events on a schedule  ·  coupler, database changes as events",16,PALE)
 text(56,896,"Underneath it all:",16,DIM,600)
 text(202,896,"telegraph, the Rust library that every component shares  ·  trainset, which installs it all with one command",16,PALE)
 add('</svg>')
