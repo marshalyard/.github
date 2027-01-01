@@ -29,7 +29,7 @@ yet, and nothing here has been used in production.
 | [trainset](https://github.com/marshalyard/trainset) | installs all of it on one machine with one command | released, early |
 | [signalbox](https://github.com/marshalyard/signalbox) | the control plane and the `yard` command line, like AWS CloudFormation | released, early |
 | [logbook](https://github.com/marshalyard/logbook) | searchable logs, like AWS CloudWatch | released, early |
-| [gatehouse](https://github.com/marshalyard/gatehouse) | the API gateway, like AWS API Gateway; public routes only so far | released, very early |
+| [gatehouse](https://github.com/marshalyard/gatehouse) | the API gateway, like AWS API Gateway; no TLS of its own, and not in trainset yet | released, very early |
 | everything else | the rest of the cloud | very high quality vapour |
 
 The [roadmap](https://marshalyard.github.io/docs/roadmap.html) says what comes next.
