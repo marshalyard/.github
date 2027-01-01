@@ -14,8 +14,7 @@ They did not let us watch.
 
 **Working today:** send an event, and a WebAssembly function runs. Events survive a crash and are
 retried. You declare functions and what feeds them, and can read what they print. Policies decide which program may send
-or call what, and tenants share the yard without seeing each other's events. One command puts it on a Linux machine, all but
-gatehouse so far, and a
+or call what, and tenants share the yard without seeing each other's events. One command puts it on a Linux machine, and a
 [short page](https://marshalyard.github.io/docs/first-function.html) leads to the first function. People cannot sign in
 yet, and nothing here has been used in production.
 
