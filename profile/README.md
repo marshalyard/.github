@@ -21,7 +21,7 @@ yet, and nothing here has been used in production.
 | Component | Job | State |
 |---|---|---|
 | [pointsman](https://github.com/marshalyard/pointsman) | routes events (CloudEvents) | released, early |
-| [roundhouse](https://github.com/marshalyard/roundhouse) | runs functions; WebAssembly now, containers next | released, early |
+| [roundhouse](https://github.com/marshalyard/roundhouse) | runs functions: WebAssembly, and container images as a first step | released, early |
 | [telegraph](https://github.com/marshalyard/telegraph) | the Rust library they share: signed identities, permissions, traces | released, early |
 | [stationmaster](https://github.com/marshalyard/stationmaster) | decides who may do what, like AWS IAM; no sign-in for people yet | released, early |
 | [goodshed](https://github.com/marshalyard/goodshed) | the registry for the code of functions, like AWS ECR | released, early |
@@ -29,7 +29,7 @@ yet, and nothing here has been used in production.
 | [signalbox](https://github.com/marshalyard/signalbox) | the control plane and the `yard` command line, like AWS CloudFormation | released, early |
 | [logbook](https://github.com/marshalyard/logbook) | searchable logs, like AWS CloudWatch | released, early |
 | [gatehouse](https://github.com/marshalyard/gatehouse) | the API gateway, like AWS API Gateway; installed by trainset, which adds TLS in front; not yet reviewed for the internet | released, very early |
-| [turntable](https://github.com/marshalyard/turntable) | will start functions in containers, and alone holds the container engine; nothing uses it yet | being built |
+| [turntable](https://github.com/marshalyard/turntable) | starts functions in containers for roundhouse, and alone holds the container engine; trainset does not set it up yet | released, early |
 | everything else | the rest of the cloud | very high quality vapour |
 
 The [roadmap](https://marshalyard.github.io/docs/roadmap.html) says what comes next.
